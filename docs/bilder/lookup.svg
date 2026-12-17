@@ -1,0 +1,153 @@
+<svg viewBox="0 0 960 488" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lookup-title lookup-desc">
+  <title id="lookup-title">Lookup-Decoding</title>
+  <desc id="lookup-desc">Ohne Lookup braucht der Beispielsatz 13 Durchläufe durch das Modell, mit Lookup 7, weil das Modell aus dem Rohtext vorgeschlagene Wörter in einem Durchlauf prüft und übernimmt.</desc>
+  <rect width="960" height="488" fill="#f5f5f5"/>
+  <text x="24" y="50" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" letter-spacing="0.16em" text-anchor="start">ROHTEXT</text>
+  <rect x="136" y="34" width="32" height="24" rx="4" fill="rgba(45,49,66,0.07)"/>
+  <text x="152.0" y="50" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">ähm</text>
+  <rect x="174" y="34" width="52" height="24" rx="4" fill="rgba(45,49,66,0.07)"/>
+  <text x="200.0" y="50" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">kannst</text>
+  <rect x="232" y="34" width="24" height="24" rx="4" fill="rgba(45,49,66,0.07)"/>
+  <text x="244.0" y="50" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">du</text>
+  <rect x="262" y="34" width="32" height="24" rx="4" fill="rgba(45,49,66,0.07)"/>
+  <text x="278.0" y="50" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">die</text>
+  <rect x="300" y="34" width="48" height="24" rx="4" fill="rgba(45,49,66,0.07)"/>
+  <text x="324.0" y="50" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">Datei</text>
+  <rect x="354" y="34" width="24" height="24" rx="4" fill="rgba(45,49,66,0.07)"/>
+  <text x="366.0" y="50" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">am</text>
+  <rect x="384" y="34" width="68" height="24" rx="4" fill="rgba(45,49,66,0.07)"/>
+  <text x="418.0" y="50" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">Dienstag</text>
+  <rect x="458" y="34" width="40" height="24" rx="4" fill="rgba(45,49,66,0.07)"/>
+  <text x="478.0" y="50" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">nein</text>
+  <rect x="504" y="34" width="68" height="24" rx="4" fill="rgba(45,49,66,0.07)"/>
+  <text x="538.0" y="50" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">Mittwoch</text>
+  <rect x="578" y="34" width="24" height="24" rx="4" fill="rgba(45,49,66,0.07)"/>
+  <text x="590.0" y="50" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">um</text>
+  <rect x="608" y="34" width="68" height="24" rx="4" fill="rgba(45,49,66,0.07)"/>
+  <text x="642.0" y="50" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">vierzehn</text>
+  <rect x="682" y="34" width="32" height="24" rx="4" fill="rgba(45,49,66,0.07)"/>
+  <text x="698.0" y="50" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">Uhr</text>
+  <rect x="720" y="34" width="32" height="24" rx="4" fill="rgba(45,49,66,0.07)"/>
+  <text x="736.0" y="50" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">mit</text>
+  <rect x="758" y="34" width="52" height="24" rx="4" fill="rgba(45,49,66,0.07)"/>
+  <text x="784.0" y="50" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">Kulora</text>
+  <rect x="816" y="34" width="52" height="24" rx="4" fill="rgba(45,49,66,0.07)"/>
+  <text x="842.0" y="50" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">testen</text>
+  <text x="136" y="78" fill="#5a6580" font-size="11" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">liegt beim Aufräumen schon vor – das Modell schreibt ihn größtenteils ab</text>
+  <text x="24" y="132" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" letter-spacing="0.16em" text-anchor="start">OHNE LOOKUP</text>
+  <rect x="136" y="112" width="60" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="166.0" y="132" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">Kannst</text>
+  <rect x="204" y="112" width="32" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="220.0" y="132" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">du</text>
+  <rect x="244" y="112" width="40" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="264.0" y="132" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">die</text>
+  <rect x="292" y="112" width="56" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="320.0" y="132" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">Datei</text>
+  <rect x="356" y="112" width="32" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="372.0" y="132" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">am</text>
+  <rect x="396" y="112" width="76" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="434.0" y="132" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">Mittwoch</text>
+  <rect x="480" y="112" width="32" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="496.0" y="132" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">um</text>
+  <rect x="520" y="112" width="32" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="536.0" y="132" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">14</text>
+  <rect x="560" y="112" width="40" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="580.0" y="132" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">Uhr</text>
+  <rect x="608" y="112" width="40" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="628.0" y="132" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">mit</text>
+  <rect x="656" y="112" width="56" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="684.0" y="132" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">QLoRA</text>
+  <rect x="720" y="112" width="60" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="750.0" y="132" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">testen</text>
+  <rect x="788" y="112" width="28" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="802.0" y="132" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">?</text>
+  <path d="M 138,150 V 156 H 194 V 150" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="166.0" y="172" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">1</text>
+  <path d="M 206,150 V 156 H 234 V 150" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="220.0" y="172" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">2</text>
+  <path d="M 246,150 V 156 H 282 V 150" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="264.0" y="172" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">3</text>
+  <path d="M 294,150 V 156 H 346 V 150" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="320.0" y="172" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">4</text>
+  <path d="M 358,150 V 156 H 386 V 150" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="372.0" y="172" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">5</text>
+  <path d="M 398,150 V 156 H 470 V 150" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="434.0" y="172" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">6</text>
+  <path d="M 482,150 V 156 H 510 V 150" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="496.0" y="172" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">7</text>
+  <path d="M 522,150 V 156 H 550 V 150" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="536.0" y="172" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">8</text>
+  <path d="M 562,150 V 156 H 598 V 150" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="580.0" y="172" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">9</text>
+  <path d="M 610,150 V 156 H 646 V 150" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="628.0" y="172" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">10</text>
+  <path d="M 658,150 V 156 H 710 V 150" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="684.0" y="172" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">11</text>
+  <path d="M 722,150 V 156 H 778 V 150" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="750.0" y="172" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">12</text>
+  <path d="M 790,150 V 156 H 814 V 150" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="802.0" y="172" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">13</text>
+  <text x="840" y="132" fill="#bf4520" font-size="15" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">13 Durchläufe</text>
+  <text x="24" y="256" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" letter-spacing="0.16em" text-anchor="start">MIT LOOKUP</text>
+  <rect x="136" y="236" width="60" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="166.0" y="256" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">Kannst</text>
+  <rect x="204" y="236" width="32" height="30" rx="4" fill="rgba(46,90,168,0.10)" stroke="#2e5aa8" stroke-width="1"/>
+  <text x="220.0" y="256" fill="#2e5aa8" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">du</text>
+  <rect x="244" y="236" width="40" height="30" rx="4" fill="rgba(46,90,168,0.10)" stroke="#2e5aa8" stroke-width="1"/>
+  <text x="264.0" y="256" fill="#2e5aa8" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">die</text>
+  <rect x="292" y="236" width="56" height="30" rx="4" fill="rgba(46,90,168,0.10)" stroke="#2e5aa8" stroke-width="1"/>
+  <text x="320.0" y="256" fill="#2e5aa8" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">Datei</text>
+  <rect x="356" y="236" width="32" height="30" rx="4" fill="rgba(46,90,168,0.10)" stroke="#2e5aa8" stroke-width="1"/>
+  <text x="372.0" y="256" fill="#2e5aa8" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">am</text>
+  <rect x="396" y="236" width="76" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="434.0" y="256" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">Mittwoch</text>
+  <text x="434.0" y="228" fill="#5a6580" font-size="11" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">Dienstag</text>
+  <line x1="409.2" y1="224" x2="458.8" y2="224" stroke="#5a6580" stroke-width="1"/>
+  <rect x="480" y="236" width="32" height="30" rx="4" fill="rgba(46,90,168,0.10)" stroke="#2e5aa8" stroke-width="1"/>
+  <text x="496.0" y="256" fill="#2e5aa8" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">um</text>
+  <rect x="520" y="236" width="32" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="536.0" y="256" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">14</text>
+  <text x="536.0" y="228" fill="#5a6580" font-size="11" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">vierzehn</text>
+  <line x1="511.2" y1="224" x2="560.8" y2="224" stroke="#5a6580" stroke-width="1"/>
+  <rect x="560" y="236" width="40" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="580.0" y="256" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">Uhr</text>
+  <rect x="608" y="236" width="40" height="30" rx="4" fill="rgba(46,90,168,0.10)" stroke="#2e5aa8" stroke-width="1"/>
+  <text x="628.0" y="256" fill="#2e5aa8" font-size="13" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">mit</text>
+  <rect x="656" y="236" width="56" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="684.0" y="256" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">QLoRA</text>
+  <text x="684.0" y="228" fill="#5a6580" font-size="11" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">Kulora</text>
+  <line x1="665.4" y1="224" x2="702.6" y2="224" stroke="#5a6580" stroke-width="1"/>
+  <rect x="720" y="236" width="60" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="750.0" y="256" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">testen</text>
+  <rect x="788" y="236" width="28" height="30" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="802.0" y="256" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="middle">?</text>
+  <path d="M 138,274 V 280 H 194 V 274" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="166.0" y="296" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">1</text>
+  <path d="M 206,274 V 280 H 470 V 274" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="338.0" y="296" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">2</text>
+  <path d="M 482,274 V 280 H 550 V 274" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="516.0" y="296" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">3</text>
+  <path d="M 562,274 V 280 H 598 V 274" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="580.0" y="296" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">4</text>
+  <path d="M 610,274 V 280 H 710 V 274" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="660.0" y="296" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">5</text>
+  <path d="M 722,274 V 280 H 778 V 274" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="750.0" y="296" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">6</text>
+  <path d="M 790,274 V 280 H 814 V 274" fill="none" stroke="#bf4520" stroke-width="1.2"/>
+  <text x="802.0" y="296" fill="#bf4520" font-size="11" font-weight="600" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="middle">7</text>
+  <text x="840" y="256" fill="#bf4520" font-size="15" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">7 Durchläufe</text>
+  <line x1="24" y1="324" x2="936" y2="324" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+  <text x="24" y="348" fill="#2d3142" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">Ohne Lookup: Jeder Durchlauf durch das Modell erzeugt genau ein Wort.</text>
+  <text x="24" y="368" fill="#2d3142" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">Mit Lookup: Das Programm sucht das zuletzt geschriebene Wort im Rohtext und schlägt die Wörter vor, die dort folgen.</text>
+  <text x="24" y="388" fill="#2d3142" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">Das Modell prüft alle Vorschläge in einem Durchlauf, übernimmt sie bis zur ersten Abweichung und setzt dort sein eigenes Wort.</text>
+  <text x="24" y="408" fill="#2d3142" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">Ein Durchlauf kostet fast gleich viel Zeit, ob er 1 oder 5 Wörter prüft: Die meiste Zeit geht ins Laden der Gewichte.</text>
+  <text x="24" y="428" fill="#bf4520" font-size="12" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">Darum: halb so viele Durchläufe, halb so viel Zeit – und Wort für Wort dieselbe Ausgabe.</text>
+  <line x1="24" y1="460" x2="936" y2="460" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+  <text x="24" y="478" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" letter-spacing="0.16em" text-anchor="start">LEGENDE</text>
+  <rect x="112" y="469" width="14" height="10" rx="2" fill="rgba(46,90,168,0.10)" stroke="#2e5aa8"/>
+  <text x="132" y="478" fill="#4f5d75" font-size="11" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">aus dem Rohtext vorgeschlagen, bestätigt</text>
+  <rect x="372" y="469" width="14" height="10" rx="2" fill="#ffffff" stroke="rgba(45,49,66,0.35)"/>
+  <text x="392" y="478" fill="#4f5d75" font-size="11" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">vom Modell selbst erzeugt</text>
+  <text x="560" y="478" fill="#4f5d75" font-size="11" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">durchgestrichen: Vorschlag abgelehnt</text>
+  <text x="936" y="478" fill="#5a6580" font-size="11" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="end">vereinfacht: Wörter statt Tokens</text>
+</svg>

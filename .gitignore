@@ -1,0 +1,22 @@
+# Persönliche Diktate und Audio nie ins Repo
+data/
+*.wav
+*.ogg
+*.flac
+# Python
+__pycache__/
+.venv/
+# Große Dateien aus Training und Export
+llama.cpp/
+ausgabe/
+mlflow.db
+*.gguf
+*.safetensors
+# Eigene Notizen und Erklärungen bleiben lokal, nur die README-Bilder kommen ins Repo
+docs/*
+!docs/bilder/
+!docs/stilregel.md
+!docs/fachbegriffe.md
+# Anweisungen für KI-Assistenten bleiben lokal
+AGENTS.md
+CLAUDE.md

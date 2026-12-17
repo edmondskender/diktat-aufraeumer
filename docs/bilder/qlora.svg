@@ -1,0 +1,49 @@
+<svg viewBox="0 0 960 348" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="qlora-title qlora-desc">
+  <title id="qlora-title">LoRA gegen QLoRA</title>
+  <desc id="qlora-desc">QLoRA speichert das eingefrorene Grundmodell mit 4 statt 16 Bit und braucht beim Training 2,7 statt 5,1 GB Grafikspeicher, aber 14,5 statt 4,5 Minuten.</desc>
+  <rect width="960" height="348" fill="#f5f5f5"/>
+  <text x="24" y="40" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" letter-spacing="0.16em" text-anchor="start">VERFAHREN</text>
+  <text x="168" y="40" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" letter-spacing="0.16em" text-anchor="start">EINE ZAHL IM GRUNDMODELL</text>
+  <text x="448" y="40" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" letter-spacing="0.16em" text-anchor="start">GRAFIKSPEICHER · GEMESSEN</text>
+  <text x="704" y="40" fill="#5a6580" font-size="9" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" letter-spacing="0.16em" text-anchor="start">TRAININGSZEIT · GEMESSEN</text>
+  <line x1="24" y1="52" x2="936" y2="52" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+  <text x="24" y="94" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">LoRA</text>
+  <text x="24" y="112" fill="#4f5d75" font-size="11" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">Grundmodell in 16 Bit</text>
+  <rect x="168" y="82" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <rect x="182" y="82" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <rect x="196" y="82" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <rect x="210" y="82" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <rect x="224" y="82" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <rect x="238" y="82" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <rect x="252" y="82" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <rect x="266" y="82" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <rect x="280" y="82" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <rect x="294" y="82" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <rect x="308" y="82" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <rect x="322" y="82" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <rect x="336" y="82" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <rect x="350" y="82" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <rect x="364" y="82" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <rect x="378" y="82" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <text x="168" y="126" fill="#4f5d75" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="start">16 Bit pro Zahl · eingefroren</text>
+  <rect x="448" y="82" width="187" height="24" rx="3" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="643" y="99" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">5,1 GB</text>
+  <rect x="704" y="82" width="50" height="24" rx="3" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="762" y="99" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">4,5 min</text>
+  <text x="24" y="182" fill="#2d3142" font-size="15" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">QLoRA</text>
+  <text x="24" y="200" fill="#4f5d75" font-size="11" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">Grundmodell in 4 Bit</text>
+  <rect x="168" y="170" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <rect x="182" y="170" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <rect x="196" y="170" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <rect x="210" y="170" width="12" height="24" rx="2" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="0.8"/>
+  <text x="168" y="214" fill="#4f5d75" font-size="11" font-weight="400" font-family="'Geist Mono', ui-monospace, 'SFMono-Regular', monospace" text-anchor="start">4 Bit pro Zahl · eingefroren</text>
+  <rect x="448" y="170" width="99" height="24" rx="3" fill="rgba(191,69,32,0.10)" stroke="#bf4520" stroke-width="1"/>
+  <text x="555" y="187" fill="#bf4520" font-size="13" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">2,7 GB</text>
+  <rect x="704" y="170" width="160" height="24" rx="3" fill="rgba(45,49,66,0.07)" stroke="rgba(45,49,66,0.35)" stroke-width="1"/>
+  <text x="872" y="187" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">14,5 min</text>
+  <line x1="24" y1="236" x2="936" y2="236" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+  <text x="24" y="260" fill="#2d3142" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">QLoRA speichert das eingefrorene Grundmodell mit 4 statt 16 Bit pro Zahl: knapp halber Grafikspeicher beim Training.</text>
+  <text x="24" y="280" fill="#2d3142" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">Dafür wird vor jeder Multiplikation eine Schicht zurück in 16 Bit entpackt: dreimal so lange.</text>
+  <text x="24" y="300" fill="#2d3142" font-size="12" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">Bei einem 2B-Modell auf einer 48-GB-Karte lohnt sich das nicht.</text>
+  <text x="24" y="328" fill="#5a6580" font-size="11" font-weight="400" font-family="'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif" text-anchor="start">Beide Läufe: Qwen3.5-2B, gleiche Daten, 2 Epochen, LoRA-Adapter selbst immer in 16 Bit. Gemessen auf einer RTX 6000 Ada (48 GB).</text>
+</svg>

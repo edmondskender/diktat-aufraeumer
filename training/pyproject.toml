@@ -1,0 +1,15 @@
+[project]
+name = "diktat-aufraeumer-training"
+version = "0.1.0"
+description = "LoRA-Training (16 Bit, wahlweise QLoRA) von Qwen3.5-2B fuer den Diktat-Aufraeumer"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "accelerate",
+    "bitsandbytes",
+    "datasets",
+    "mlflow",
+    "peft",
+    "torch",
+    "transformers",
+    "trl",
+]
