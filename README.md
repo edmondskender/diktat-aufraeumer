@@ -84,10 +84,12 @@ gleich, aber die Zeit halbiert sich.
 | Markierer (streicht nur Wörter, CPU) | 5,2 % | 88 % | 63 % | 0 % | 30 ms |
 | **Qwen3.5-2B mit LoRA** | **5,3 %** | **93 %** | **89 %** | **0,7 %** | **250 / 132 ms** |
 
-**WER**: Anteil falscher Wörter. **antwortet**: Anteil der Diktate, auf die das Modell antwortet, statt sie
-aufzuräumen. **Zeit**: ohne / mit Lookup-Decoding, die Qualität ist mit und ohne praktisch gleich. Das eigene
-Modell läuft mit CUDA, die anderen mit Vulkan (das eigene mit Vulkan: 339 / 166 ms). Der Markierer erzeugt
-keinen Text, Lookup bringt ihm nichts.
+**WER**: Anteil falscher Wörter, gemessen an der Länge der Lösung. Zusätzlich geschriebene Wörter zählen als
+Fehler, darum kann sie über 100 % liegen: Die untrainierte 2B antwortet oft, statt aufzuräumen, und schreibt
+dann mehr falsche Wörter, als die Lösung überhaupt hat. **antwortet**: Anteil der Diktate, auf die das Modell
+antwortet, statt sie aufzuräumen. **Zeit**: ohne / mit Lookup-Decoding, die Qualität ist mit und ohne
+praktisch gleich. Das eigene Modell läuft mit CUDA, die anderen mit Vulkan (das eigene mit Vulkan: 339 / 166
+ms). Der Markierer erzeugt keinen Text, Lookup bringt ihm nichts.
 
 Auch lange Diktate bleiben fast immer unter einer halben Sekunde: Mit Lookup sind 143 von 150 nach
 höchstens 430 ms fertig. Damit sind alle Ziele erreicht: typisch höchstens 300 ms, lange Diktate unter
