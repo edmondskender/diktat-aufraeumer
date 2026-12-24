@@ -20,7 +20,7 @@ Type=simple
 # CUDA-Fassung von llama.cpp (am 17.12. gemessen: p95 430 statt 518 ms mit Vulkan)
 Environment=LLAMA=%h/.local/opt/llama.cpp/b13418-cuda12.8/llama-b13418
 Environment=GERAET=CUDA0
-ExecStart=%h/projekte/diktat-aufraeumer/scripts/server.sh %h/modelle/diktat/lora16-lauf1-q8_0.gguf --spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 16
+ExecStart=%h/projekte/diktat-aufraeumer/scripts/server.sh %h/modelle/diktat/lora16-lauf2-q8_0.gguf --spec-type ngram-simple --spec-ngram-simple-size-n 3 --spec-ngram-simple-size-m 16
 Restart=on-failure
 RestartSec=2
 

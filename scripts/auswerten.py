@@ -75,23 +75,27 @@ def zeile_variante(name: str, ergebnisse: list[dict], ref: dict, fb: list[str]) 
 def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--verdacht", help="Variante, deren Verdachtsfälle gezeigt werden")
+    p.add_argument("--test", choices=["1", "2"], default="1", help="1 = alte 150, 2 = neue 50 mit Audio")
     a = p.parse_args()
-    ref = {r["id"]: r for r in lese_jsonl(DATEN / "test_referenz.jsonl")}
+    referenz, ordner = (("test_referenz.jsonl", "ergebnisse") if a.test == "1"
+                        else ("test2_referenz.jsonl", "ergebnisse2"))
+    ref = {r["id"]: r for r in lese_jsonl(DATEN / referenz)}
     if not ref:
-        print("data/test_referenz.jsonl fehlt: erst die Korrektur einlesen (referenz_einlesen.py)")
+        print(f"data/{referenz} fehlt: erst die Lösungen prüfen (Test 1: referenz_einlesen.py, Test 2: pruefseite.py)")
         return 1
     fb = begriffe()
 
     if a.verdacht:
-        for e in lese_jsonl(DATEN / "ergebnisse" / f"{a.verdacht}.jsonl"):
+        for e in lese_jsonl(DATEN / ordner / f"{a.verdacht}.jsonl"):
             r = ref[e["id"]]
             if bewerte(r["raw_text"], r["referenz"], e["ausgabe"]).antwortet_verdacht:
                 print(f"--- id {e['id']}\nROH:     {r['raw_text']}\nAUSGABE: {e['ausgabe']}\n")
         return 0
 
     zeilen = []
-    for datei in sorted((DATEN / "ergebnisse").glob("*.jsonl")):
+    for datei in sorted((DATEN / ordner).glob("*.jsonl")):
         erg = lese_jsonl(datei)
+        erg = [e for e in erg if e["id"] in ref]  # Test 2: nur von Hand geprüfte Diktate zählen
         if len(erg) != len(ref):
             print(f"{datei.name}: {len(erg)} statt {len(ref)} Ergebnisse, übersprungen")
             continue

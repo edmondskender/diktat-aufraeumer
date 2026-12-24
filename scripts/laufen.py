@@ -18,9 +18,7 @@ import sys
 import time
 import urllib.request
 
-from gemeinsam import DATEN, anweisung_aufraeumen, lese_jsonl
-
-KURZ = "Räume das Diktat auf. Gib nur den aufgeräumten Text aus."
+from gemeinsam import SYSTEM_KURZ, DATEN, anweisung_aufraeumen, begriffsliste, lese_jsonl, system_mit_begriffen
 
 
 def cache_zuruecksetzen(url: str, system: str) -> None:
@@ -53,20 +51,22 @@ def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--variante", required=True)
     p.add_argument("--modus", choices=["roh", "server"], default="server")
-    p.add_argument("--prompt", choices=["voll", "kurz"], default="voll")
+    p.add_argument("--prompt", choices=["voll", "kurz", "begriffe"], default="voll",
+                   help="kurz = bis lora16-lauf1, begriffe = mit Begriffsliste (Entscheidung 49)")
     p.add_argument("--url", default="http://127.0.0.1:8080")
     p.add_argument("--wiederholungen", type=int, default=3)
-    p.add_argument("--quelle", default="test_roh.jsonl", help="Datei in data/ mit id und raw_text")
+    p.add_argument("--test", choices=["1", "2"], default="1", help="1 = alte 150, 2 = neue 50 mit Audio")
     a = p.parse_args()
 
-    diktate = lese_jsonl(DATEN / a.quelle)
-    ziel_ordner = DATEN / "ergebnisse"
+    diktate = lese_jsonl(DATEN / ("test_roh.jsonl" if a.test == "1" else "test2_roh.jsonl"))
+    ziel_ordner = DATEN / ("ergebnisse" if a.test == "1" else "ergebnisse2")
     ziel_ordner.mkdir(exist_ok=True)
     ziel = ziel_ordner / f"{a.variante}.jsonl"
     if ziel.exists():
         print(f"{ziel} gibt es schon. Erst umbenennen, wenn neu gemessen werden soll.")
         return 1
-    system = anweisung_aufraeumen() if a.prompt == "voll" else KURZ
+    system = {"voll": anweisung_aufraeumen(), "kurz": SYSTEM_KURZ,
+              "begriffe": system_mit_begriffen(begriffsliste())}[a.prompt]
 
     if a.modus == "server":
         frage_server(a.url, system, "ähm Test")  # Aufwärmen, füllt den Prompt-Cache
