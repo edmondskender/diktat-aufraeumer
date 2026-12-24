@@ -5,8 +5,9 @@
 #   scripts/nachtrainieren.sh <lauf> <schritt>    nur einen Schritt (daten | kopieren | training | holen | messen)
 #   scripts/nachtrainieren.sh umstellen <lauf>    Hex-Dienst auf das Modell <lauf> umstellen
 #
+# Variante mit dreifachen echten Paaren: TRAIN=train_x3.jsonl davor setzen. Abnahme auf den neuen 50: TEST=2.
 # <lauf> z. B. lora16-2027-03. Jeder Schritt kann einzeln wiederholt werden.
-# Grundregel: Eingabe ist immer Hex' raw_text, die Lösung kommt neu vom Lehrermodell,
+# Grundregel: Eingabe ist immer Hex' raw_text, die Lösung kommt neu vom Lehrer (Codex),
 # nie aus der Ausgabe des eigenen Modells (final_text). Testdiktate nie ins Training.
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -17,6 +18,8 @@ CUDA_LLAMA="$HOME/.local/opt/llama.cpp/b13418-cuda12.8/llama-b13418"
 KONFIG="$HOME/.config/diktat-aufraeumer/server.env"
 [ -f "$KONFIG" ] && . "$KONFIG"
 GPU="${GPU:-}"
+TRAIN="${TRAIN:-train.jsonl}"   # oder train_x3.jsonl (echte Paare dreifach, Entscheidung 53)
+TEST="${TEST:-1}"               # 1 = alte 150 (Auswahl), 2 = neue 50 mit Audio (Abnahme)
 
 frage() {  # frage "Text" -> bricht ab, wenn nicht j
   read -r -p "$1 [j/N] " a
@@ -34,6 +37,10 @@ umstellen() {
   systemctl --user daemon-reload && systemctl --user restart llama-server.service
   for _ in $(seq 1 60); do curl -sf http://127.0.0.1:8080/health >/dev/null && break; sleep 1; done
   systemctl --user is-active llama-server.service
+  # Prompt passend zum Modell: ab dem 24.12.2026 mit Begriffsliste (Entscheidung 49).
+  case "$lauf" in lora16-lauf1|qlora-lauf1) python3 hex_prompt.py kurz ;; *) python3 hex_prompt.py begriffe ;; esac
+  frage "hex.config.ts nach ~/.config/hex kopieren? (Danach in Hex die Netzwerk-Erlaubnis neu erteilen)"
+  cp "$PROJEKT/hex/hex.config.ts" "$HOME/.config/hex/hex.config.ts" && hex commands check
 }
 
 if [ "${1:-}" = umstellen ]; then umstellen "${2:?Lauf fehlt}"; exit 0; fi
@@ -42,19 +49,13 @@ NUR="${2:-alle}"
 schritt() { [ "$NUR" = alle ] || [ "$NUR" = "$1" ]; }
 
 if schritt daten; then
-  echo "== 1. Daten: neue echte Diktate vom Lehrer säubern lassen (nur raw_text, ohne Testdiktate)"
-  python3 - <<'PY'
-import json
-from gemeinsam import DATEN, lese_jsonl
-from claude_trainingsdaten import trainingsdiktate, TRAIN_ECHT
-fertig = {e["id"] for e in lese_jsonl(TRAIN_ECHT)}
-neu = [d for d in trainingsdiktate() if d["id"] not in fertig]
-print(f"{len(neu)} neue Trainingsdiktate, {len(fertig)} schon gesäubert.")
-print(f"Grobe Kosten (Batch, mit Denken): etwa {len(neu) * 0.004:.2f} $")
-PY
-  frage "Neue Diktate an die Claude-API schicken?"
-  # --anzahl = bisherige Zahl synthetischer Diktate: es werden keine neuen erzeugt.
-  python3 claude_trainingsdaten.py batch --anzahl "$(wc -l < "$PROJEKT/data/synth_roh.jsonl")"
+  echo "== 1. Daten: Whisper lokal, Labels von Codex (ChatGPT-Abo), dann zusammenstellen"
+  frage "Neue Trainingsdiktate (nur Text, ohne Testdiktate) an Codex schicken?"
+  "$HOME/.local/venvs/whisper/bin/python" whisper_hoeren.py
+  python3 codex_labels.py echt
+  python3 codex_labels.py synth
+  python3 strittig.py
+  frage "Strittige Fälle auf der Prüfseite entschieden (python3 pruefseite.py)?"
   python3 daten_zusammenstellen.py | grep -v '^drin'
 fi
 
@@ -62,8 +63,8 @@ if schritt kopieren; then
   echo "== 2. train.jsonl und val.jsonl auf den GPU-Server kopieren (enthält echte Diktate)"
   : "${DIKTAT_SERVER:?DIKTAT_SERVER fehlt (in $KONFIG eintragen)}"
   frage "Daten auf den GPU-Server kopieren?"
-  scp -q -o BatchMode=yes "$PROJEKT/data/train.jsonl" "$PROJEKT/data/val.jsonl" "$DIKTAT_SERVER:diktat-aufraeumer/data/"
-  server 'chmod 600 ~/diktat-aufraeumer/data/*.jsonl'
+  scp -q -o BatchMode=yes "$PROJEKT/data/train.jsonl" "$PROJEKT/data/train_x3.jsonl" "$PROJEKT/data/val.jsonl" "$PROJEKT/training/train_lora.py" "$DIKTAT_SERVER:diktat-aufraeumer/data/"
+  server 'mv ~/diktat-aufraeumer/data/train_lora.py ~/diktat-aufraeumer/training/train_lora.py; chmod 600 ~/diktat-aufraeumer/data/*.jsonl'
 fi
 
 if schritt training; then
@@ -71,7 +72,7 @@ if schritt training; then
   server nvidia-smi --query-gpu=index,utilization.gpu,memory.used --format=csv,noheader
   [ -n "$GPU" ] || read -r -p "Welche GPU ist frei? " GPU
   server "cd ~/diktat-aufraeumer/training && CUDA_VISIBLE_DEVICES=$GPU uv run --no-sync python train_lora.py \
-      --modus lora16 --daten ../data/train.jsonl --eval-daten ../data/val.jsonl \
+      --modus lora16 --daten ../data/$TRAIN --eval-daten ../data/val.jsonl \
       --epochen 2 --batch-size 8 --grad-accum 2 \
       --ausgabe ausgabe/$LAUF --run-name $LAUF > ausgabe/$LAUF.log 2>&1 && \
     ./export_gguf.sh ausgabe/$LAUF/adapter ausgabe/$LAUF/$LAUF-q8_0.gguf >> ausgabe/$LAUF.log 2>&1; \
@@ -90,11 +91,11 @@ if schritt holen; then
 fi
 
 if schritt messen; then
-  echo "== 5. Auf den 150 eingefrorenen Testdiktaten messen (CUDA, Hex-Dienst kurz aus)"
+  echo "== 5. Auf den eingefrorenen Testdiktaten (Test $TEST) messen (CUDA, Hex-Dienst kurz aus)"
   systemctl --user stop llama-server.service
   trap 'systemctl --user start llama-server.service' EXIT
-  LLAMA="$CUDA_LLAMA" GERAET=CUDA0 ./trainiert_messen.sh "$LAUF"
-  python3 auswerten.py | cut -d'|' -f2-9 | sed -n "1,2p;/^ roh /p;/lora16-lauf1-cuda-lookup/p;/^ $LAUF/p"
+  LLAMA="$CUDA_LLAMA" GERAET=CUDA0 TEST="$TEST" PROMPT="${PROMPT:-begriffe}" ./trainiert_messen.sh "$LAUF"
+  python3 auswerten.py --test "$TEST"
   echo
   echo "Besser oder gleich gut? Dann: scripts/nachtrainieren.sh umstellen $LAUF"
 fi

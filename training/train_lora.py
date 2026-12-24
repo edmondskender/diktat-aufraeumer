@@ -44,7 +44,8 @@ def lade_jsonl(pfad: Path) -> Dataset:
             zeilen.append(
                 {
                     "prompt": [
-                        {"role": "system", "content": SYSTEM_PROMPT},
+                        # "system" trägt die wechselnde Begriffsliste (Entscheidung 49)
+                        {"role": "system", "content": eintrag.get("system") or SYSTEM_PROMPT},
                         {"role": "user", "content": roh},
                     ],
                     "completion": [
@@ -115,7 +116,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--max-length",
         type=int,
-        default=512,
+        default=2048,
         help="Maximale Token-Länge pro Beispiel.",
     )
     parser.add_argument("--lora-r", type=int, default=16, help="LoRA-Rang r.")

@@ -23,7 +23,7 @@ import time
 import urllib.error
 import urllib.request
 
-from gemeinsam import DATEN, DOCS, anweisung_aufraeumen, haenge_an, lese_jsonl, schluessel
+from gemeinsam import DATEN, DOCS, alle_test_ids, anweisung_aufraeumen, haenge_an, lese_jsonl, schluessel
 from metriken import woerter
 
 MODELL = "claude-sonnet-5-5"
@@ -97,7 +97,7 @@ def anfrage(system: str, text: str, key: str, zweck: str, max_tokens: int = 2000
 # ---------- Hilfen ----------
 
 def test_ids() -> set[int]:
-    return set(json.loads((DATEN / "test_ids.json").read_text()))
+    return alle_test_ids()
 
 
 def trainingsdiktate() -> list[dict]:

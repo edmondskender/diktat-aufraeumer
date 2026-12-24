@@ -26,6 +26,7 @@ Die Verhörer stehen seit 17.12.2026 auch im Hex-Wortschatz (ohne „Hacks“ un
 | DeepSeek | |
 | MCP, MCPs | Mcps |
 | Hex | Hacks |
+| Herdr | Herr der |
 | Parakeet | |
 | Grilling | |
 | Prompt | |
@@ -78,6 +79,7 @@ Die Verhörer stehen seit 17.12.2026 auch im Hex-Wortschatz (ohne „Hacks“ un
 | conda | |
 | npm | |
 | TypeScript | |
+| shadcn/ui | Schatzian |
 | Rust | |
 | C++ | CPP |
 | JSON | |
@@ -104,5 +106,7 @@ Die Verhörer stehen seit 17.12.2026 auch im Hex-Wortschatz (ohne „Hacks“ un
 | Richtig | schon verhört als |
 |---|---|
 | LinkedIn | |
+| GRIPS | Grips |
+| Mobbin | Mobbing |
 | BAföG | |
 | Telegram | |

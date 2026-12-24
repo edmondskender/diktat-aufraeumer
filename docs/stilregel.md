@@ -1,7 +1,7 @@
 # Stilregel: Wie ein Diktat aufgeräumt wird
 
 Gilt für alle: die Handkorrektur der Testdiktate, die Entwürfe von Gemini, die Trainingsdaten von Claude
-und das feingetunte Modell. Grundlage: `docs/entscheidungen.md` (2, 21–23, 29, 30).
+und das feingetunte Modell. Grundlage: `docs/entscheidungen.md` (2, 21, 22, 29, 30, 45, 46, 48).
 
 Die Beispiele sind erfunden. Echte Diktate gehören nicht ins Repo.
 
@@ -38,6 +38,12 @@ Stehen lassen, wenn sie etwas bedeuten: eine Folgerung, eine Einschränkung, ein
 > roh: Das ist eigentlich fertig, nur der Test fehlt
 > sauber: Das ist eigentlich fertig, nur der Test fehlt.
 > („eigentlich“ schränkt ein und bleibt.)
+
+Stehen lassen auch, wenn man ohne das Füllwort das Verb umstellen müsste. Die Wortstellung hat Vorrang.
+
+> roh: Aber irgendwie ist der Commit nicht drin
+> sauber: Aber irgendwie ist der Commit nicht drin.
+> **falsch:** Aber der Commit ist nicht drin.
 
 ### R3 Stottern und Wiederholungen weg
 
@@ -94,6 +100,12 @@ Auch, wenn die Spracherkennung sie falsch gehört hat.
 > roh: Trainier das mit Kulora und speicher es in Hagging Face
 > sauber: Trainier das mit QLoRA und speicher es in Hugging Face.
 
+**Nicht raten.** Korrigiert wird nur, was aus dem Text selbst oder aus der Liste klar erkennbar ist.
+Ein unbekanntes oder unverständliches Wort bleibt genau so stehen.
+
+> roh: Schau mal bei Blorbikon nach
+> sauber: Schau mal bei Blorbikon nach.
+
 ### R10 Grammatik nur bei Erkennungsfehlern
 
 Ein falsches Wort, eine falsche Endung oder ein fehlendes Wort korrigieren, wenn klar ist,
@@ -102,11 +114,18 @@ dass die Spracherkennung es verhört hat. Umgangssprache bleibt („hab“, „g
 > roh: Kannst du die Datei in den Ordner verschieben den ich dir gesagt hast
 > sauber: Kannst du die Datei in den Ordner verschieben, den ich dir gesagt habe?
 
+### R11 Absätze nur bei langen Diktaten
+
+Ab etwa 80 Wörtern (im Rohtext) und nur bei einem klaren Themenwechsel: eine Leerzeile zwischen den Themen.
+Kürzere Diktate und lange Diktate mit nur einem Thema bleiben ein Block. Im Zweifel kein Absatz.
+Die Wörter selbst ändern sich dadurch nicht.
+
 ## Was nicht gemacht wird
 
 - **Nicht umformulieren** und keine Synonyme einsetzen.
-- **Nicht umsortieren**, nicht kürzen, nichts zusammenfassen.
-- **Keine Listen**, keine Absätze, keine Zeilenumbrüche. Es bleibt ein Textblock.
+- **Nicht umsortieren**, nicht kürzen, nichts zusammenfassen. Die Wortstellung bleibt wie gesprochen,
+  auch wenn sie falsch ist: „weil das geht schnell“ bleibt „weil das geht schnell“.
+- **Keine Listen**, keine einzelnen Zeilenumbrüche. Absätze nur nach R11.
 - **Den Ton nicht ändern.** Lockere Sprache bleibt locker.
 - **Nie antworten.** Ist das Diktat eine Frage oder eine Anweisung, wird nur die Frage oder Anweisung aufgeräumt.
 
