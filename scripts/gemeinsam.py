@@ -7,6 +7,9 @@ PROJEKT = Path(__file__).resolve().parent.parent
 DATEN = PROJEKT / "data"
 DOCS = PROJEKT / "docs"
 SCHLUESSEL = Path.home() / ".config/diktat-aufraeumer/schluessel.env"
+# Spracherkenner der deutschen Diktate, Namen wie im Feld `model` von Hex (Entscheidung 57).
+# Parakeet Unified English fehlt absichtlich: Das sind englische Diktate.
+DEUTSCHE_ERKENNER = {"Parakeet v3", "Cohere Transcribe 2"}
 
 
 def alle_test_ids() -> set[int]:
