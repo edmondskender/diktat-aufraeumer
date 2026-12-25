@@ -23,7 +23,7 @@ import time
 import urllib.error
 import urllib.request
 
-from gemeinsam import DATEN, DOCS, alle_test_ids, anweisung_aufraeumen, haenge_an, lese_jsonl, schluessel
+from gemeinsam import DATEN, DEUTSCHE_ERKENNER, DOCS, alle_test_ids, anweisung_aufraeumen, haenge_an, lese_jsonl, schluessel
 from metriken import woerter
 
 MODELL = "claude-sonnet-5-5"
@@ -101,11 +101,11 @@ def test_ids() -> set[int]:
 
 
 def trainingsdiktate() -> list[dict]:
-    """Deutsche Diktate (Parakeet v3, nicht leer), ohne Testdiktate. Gleicher Filter wie beim Einfrieren der Testdiktate."""
+    """Deutsche Diktate (siehe DEUTSCHE_ERKENNER, nicht leer), ohne Testdiktate."""
     verboten = test_ids()
     alle = lese_jsonl(DATEN / "diktate.jsonl")
     return [d for d in alle
-            if d["model"] == "Parakeet v3" and d["raw_text"].strip() and d["id"] not in verboten]
+            if d["model"] in DEUTSCHE_ERKENNER and d["raw_text"].strip() and d["id"] not in verboten]
 
 
 def verdacht(roh: str, sauber: str) -> str:

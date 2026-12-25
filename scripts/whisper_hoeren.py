@@ -22,7 +22,7 @@ for ordner in site.getsitepackages():
 
 from faster_whisper import WhisperModel  # noqa: E402
 
-from gemeinsam import DATEN, haenge_an, lese_jsonl  # noqa: E402
+from gemeinsam import DATEN, DEUTSCHE_ERKENNER, haenge_an, lese_jsonl  # noqa: E402
 
 AUDIO = DATEN / "hex-spiegel/history-audio"
 ZIEL = DATEN / "whisper.jsonl"
@@ -39,7 +39,7 @@ def lade(pfad: Path) -> np.ndarray:
 def main() -> int:
     fertig = {e["id"] for e in lese_jsonl(ZIEL)}
     offen = [d for d in lese_jsonl(DATEN / "diktate.jsonl")
-             if d["model"] == "Parakeet v3" and d["id"] not in fertig and d["audio_ms"] < 600_000
+             if d["model"] in DEUTSCHE_ERKENNER and d["id"] not in fertig and d["audio_ms"] < 600_000
              and (AUDIO / f"{d['id']}.wav").exists()]
     print(f"{len(fertig)} fertig, {len(offen)} offen", flush=True)
     modell = WhisperModel("Systran/faster-whisper-large-v3", device="cuda", compute_type="int8_float16",
